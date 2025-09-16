@@ -79,18 +79,21 @@
         <div class="container mx-auto px-4">
             <h2 class="text-3xl font-bold mb-6 text-center text-gray-800">Our Signature Menu</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center">
+                    <img src="../../images/coffee.png" alt="Coffee" class="w-auto h-30 object-cover mb-4">
                     <h3 class="text-xl font-semibold mb-2 text-gray-800">Coffee</h3>
                     <p class="text-gray-600">Freshly brewed coffee made from premium beans.</p>
                     <p class="text-gray-800 font-bold mt-2">$3.00</p>
                 </div>
-                <div class="bg-white rounded-lg shadow-md p-6">
-                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Cocktails</h3>
-                    <p class="text-gray-600">A variety of classic and signature cocktails.</p>
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center">
+                    <img src="../../images/carbonara.png" alt="Cocktails" class="w-auto h-30 object-cover mb-4">
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Carbonara</h3>
+                    <p class="text-gray-600">Delicious carbonara with lasagna.</p>
                     <p class="text-gray-800 font-bold mt-2">$8.00</p>
                 </div>
-                <div class="bg-white rounded-lg shadow-md p-6">
-                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Snacks</h3>
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center">
+                    <img src="../../images/burger.png" alt="Snacks" class="w-auto h-30 object-covermb-4">
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Burger</h3>
                     <p class="text-gray-600">Delicious snacks to complement your drinks.</p>
                     <p class="text-gray-800 font-bold mt-2">$5.00</p>
                 </div>
