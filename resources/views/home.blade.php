@@ -12,7 +12,7 @@
 
     <div class="pt-30"></div>
     {{-- SECTION ABOUT --}}
-    <section class="bg-white py-8">
+    <section class="bg-white py-8 my-32">
         <div class="container mx-auto px-4">
             <div class="flex flex-col md:flex-row items-center">
                 <div class="md:w-1/2 mb-6 md:mb-0">
@@ -33,24 +33,27 @@
         <div class="container mx-auto px-4">
             <h2 class="text-3xl font-bold mb-6 text-center text-gray-800">Our Signature Menu</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center">
-                    <img src="../../images/coffee.png" alt="Coffee" class="w-auto h-30 object-cover mb-4">
-                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Coffee</h3>
-                    <p class="text-gray-600">Freshly brewed coffee made from premium beans.</p>
-                    <p class="text-gray-800 font-bold mt-2">$3.00</p>
-                </div>
-                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center">
-                    <img src="../../images/carbonara.png" alt="Cocktails" class="w-auto h-30 object-cover mb-4">
-                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Carbonara</h3>
-                    <p class="text-gray-600">Delicious carbonara with lasagna.</p>
-                    <p class="text-gray-800 font-bold mt-2">$8.00</p>
-                </div>
-                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center">
-                    <img src="../../images/burger.png" alt="Snacks" class="w-auto h-30 object-covermb-4">
-                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Burger</h3>
-                    <p class="text-gray-600">Delicious snacks to complement your drinks.</p>
-                    <p class="text-gray-800 font-bold mt-2">$5.00</p>
-                </div>
+                <x-card-smenu
+                    :image="asset('images/coffee.png')"
+                    title="Coffee"
+                    description="Freshly brewed coffee made from premium beans."
+                    price="Rp 30.000"
+                    link="/menu/coffee"
+                />
+                <x-card-smenu
+                    :image="asset('images/carbonara.png')"
+                    title="Carbonara"
+                    description="Delicious carbonara with lasagna."
+                    price="Rp 80.000"
+                    link="/menu/carbonara"
+                />
+                <x-card-smenu
+                    :image="asset('images/burger.png')"
+                    title="Burger"
+                    description="Delicious snacks to complement your drinks."
+                    price="Rp 50.000"
+                    link="/menu/burger"
+                />
             </div>
         </div>
     </section>
@@ -93,6 +96,7 @@
             </div>
         </div>
     </section>
+
     {{-- TESTIMONI END --}}
 </body>
 </html>
