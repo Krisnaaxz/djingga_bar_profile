@@ -17,5 +17,7 @@ class Menu extends Model
         'price',
         'icon',
         'isSignature',
+        'category',
+        'image',
     ];
 }

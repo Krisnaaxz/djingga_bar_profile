@@ -16,7 +16,7 @@ class MenuController extends Controller
         // if role = admin return view admin.menu.index
         // dd($menus); // debugging data
         if (auth()->user()) {
-            return view('dashboard', compact('menus'));
+            return view('admin.menu', compact('menus'));
         }
         else{
             return view('menu.index', compact('menus'));//view: halaman menu di folder menu, data: sesuai tabel di db
@@ -36,7 +36,40 @@ class MenuController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // dd($request->all()); // debugging data
+        $request->validate([
+            'name' => 'required|string|min:4|max:255',
+            'description' => 'required|string',
+            'category' => 'required|string',
+            'price' => 'required|numeric|min:1',
+            'image' => 'required|image|max:2048', // Maksimum ukuran file 2MB
+        ],
+        [
+            'name.required' => 'Nama menu wajib diisi.',
+            'name.min' => 'Nama menu minimal 4 karakter.',
+            'description.required' => 'Deskripsi menu wajib diisi.',
+            'category.required' => 'Kategori menu wajib diisi.',
+            'price.required' => 'Harga menu wajib diisi.',
+            'price.numeric' => 'Harga menu harus berupa angka.',
+            'price.min' => 'Harga menu minimal 1.',
+            'image.required' => 'Gambar menu wajib diisi.',
+            'image.image' => 'File yang diunggah harus berupa gambar.',
+            'image.max' => 'Ukuran gambar maksimal 2MB.',
+        ]);
+        //simpan image
+        $image = $request->file('image');
+        $imageName = time() . '_' . $image->getClientOriginalName();
+        $path = $image->storeAs('menuImages', $imageName, 'public');
+
+        //simpan data ke database
+        Menu::create([
+            'name' => $request->name,
+            'description' => $request->description,
+            'category' => $request->category,
+            'price' => $request->price,
+            'image' => $path,
+        ]);
+        return redirect()->route('menu.index')->with('success', 'Menu item created successfully.');
     }
 
     /**

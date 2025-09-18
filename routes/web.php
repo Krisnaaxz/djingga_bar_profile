@@ -11,7 +11,7 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    return view('admin.dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -20,11 +20,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');//hapus data profile
 });
 
+//GET or VIEW
 //Route::resource('menu', MenuController::class);
 Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');//view menu
 Route::get('/testimoni', [TestimonialController::class, 'index'])->name('testimoni.index');//view testimoni
 Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');//view gallery
 
+//POST, PUT, DELETE
+Route::post('/tambah-menu', [MenuController::class, 'store'])->name('menu.store');//simpan data menu
 
 
 
