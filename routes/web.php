@@ -4,6 +4,7 @@ use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TestimonialController;
+use App\Models\Menu;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -11,7 +12,8 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('admin.dashboard');
+    $menus = Menu::all();
+    return view('admin.dashboard', compact('menus'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -28,7 +30,8 @@ Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index
 
 //POST, PUT, DELETE
 Route::post('/tambah-menu', [MenuController::class, 'store'])->name('menu.store');//simpan data menu
-
-
+Route::get('/menu/{id}', [MenuController::class, 'show'])->name('menu.show');//view detail menu
+Route::put('/menu', [MenuController::class, 'update'])->name('menu.update');//view detail menu
+Route::delete('/hapus-menu/{id}', [MenuController::class, 'destroy'])->name('menu.destroy');//hapus data menu
 
 require __DIR__.'/auth.php';

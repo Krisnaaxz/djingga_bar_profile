@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Menu;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class MenuController extends Controller
 {
@@ -75,9 +76,10 @@ class MenuController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Menu $menu)
+    public function show($id)
     {
-        //
+        $menu = Menu::findOrFail($id);//cari data menu berdasarkan id jika tidak ada maka error 404
+        return response()->json($menu);
     }
 
     /**
@@ -93,14 +95,58 @@ class MenuController extends Controller
      */
     public function update(Request $request, Menu $menu)
     {
-        //
+        // dd($request->all()); // debugging data
+        $prevMenu = Menu::findOrFail($request->id);
+
+        $request->validate([
+            'name' => 'required|string|min:4|max:255',
+            'description' => 'required|string',
+            'category' => 'required|string',
+            'price' => 'required|numeric|min:1',
+            'image' => 'required|image|max:2048', // Maksimum ukuran file 2MB
+        ],
+        [
+            'name.required' => 'Nama menu wajib diisi.',
+            'name.min' => 'Nama menu minimal 4 karakter.',
+            'description.required' => 'Deskripsi menu wajib diisi.',
+            'category.required' => 'Kategori menu wajib diisi.',
+            'price.required' => 'Harga menu wajib diisi.',
+            'price.numeric' => 'Harga menu harus berupa angka.',
+            'price.min' => 'Harga menu minimal 1.',
+            'image.image' => 'File yang diunggah harus berupa gambar.',
+            'image.max' => 'Ukuran gambar maksimal 2MB.',
+        ]);
+        //hapus image lama
+        if (Storage::disk('public')->exists($prevMenu->image)) {
+            Storage::disk('public')->delete($prevMenu->image);
+        }
+        //simpan image baru
+        $image = $request->file('image');
+        $imageName = time() . '_' . $image->getClientOriginalName();
+        $path = $image->storeAs('menuImages', $imageName, 'public');
+
+        //update data ke database
+        $prevMenu->update([
+            'name' => $request->name,
+            'description' => $request->description,
+            'category' => $request->category,
+            'price' => $request->price,
+            'image' => $path,
+        ]);
+        return redirect()->route('menu.index')->with('success', 'Menu item updated successfully.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Menu $menu)
+    public function destroy($id)
     {
-        //
+        $prevMenu = Menu::findOrFail($id);
+        //hapus image lama
+        if(Storage::disk('public')->exists($prevMenu->image)){
+            Storage::disk('public')->delete($prevMenu->image);
+        }
+        $prevMenu->delete();
+        return response()->json(['success'=>'Item deleted successfully.']);
     }
 }

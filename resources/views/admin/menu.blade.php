@@ -126,7 +126,10 @@
                 <div class="px-6 py-4 border-b">
                     <h3 id="modalTitle" class="text-lg font-semibold text-gray-900">Add New Menu</h3>
                 </div>
-                <form id="menuForm" method="POST" action="{{ route('menu.store') }}" enctype="multipart/form-data">
+                <form id="menuForm" method="POST" action="{{isset($menu) ? route('menu.update') : route('menu.store') }}" enctype="multipart/form-data">
+                    @isset($menu)
+                        @method('PUT')
+                    @endisset
                     @csrf
                     <div class="px-6 py-4 space-y-4">
                         <div>
@@ -134,7 +137,7 @@
                             <input type="text" id="menuName" name="name" required
                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                         </div>
-
+                        <input type="hidden" id="menuId" name="id">
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
                             <select id="menuCategory" name="category" required
@@ -229,9 +232,10 @@
 
         function editMenu(id) {
             // Fetch menu data and populate form
-            fetch(`/admin/menu/${id}`)
+            fetch(`/menu/${id}`)
                 .then(response => response.json())
                 .then(data => {
+                    // console.log(data);  //debugging purpose
                     document.getElementById('modalTitle').textContent = 'Edit Menu';
                     document.getElementById('menuId').value = data.id;
                     document.getElementById('menuName').value = data.name;
@@ -250,7 +254,7 @@
 
         function deleteMenu(id) {
             if (confirm('Are you sure you want to delete this menu item?')) {
-                fetch(`/admin/menu/${id}`, {
+                fetch(`/hapus-menu/${id}`, {
                     method: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
@@ -258,6 +262,7 @@
                 })
                 .then(response => response.json())
                 .then(data => {
+                    console.log(data); //debugging purpose
                     if (data.success) {
                         location.reload();
                     }
