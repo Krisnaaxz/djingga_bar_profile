@@ -145,9 +145,5 @@
         </div>
     </section>
     {{-- GALLERY END --}}
-
-    {{-- FOOTER --}}
-    @include('layouts.footer')
-    {{-- FOOTER END --}}
 </body>
 </html>

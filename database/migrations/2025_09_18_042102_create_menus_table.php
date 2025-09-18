@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->text('description')->nullable();
             $table->decimal('price', 8, 2);
+            $table->enum('category', ['Coffee', 'drink', 'Local Food', 'Western Food', 'Steak']);
             $table->text('image');
             $table->boolean('isSignature')->default(false);
             $table->softDeletes();

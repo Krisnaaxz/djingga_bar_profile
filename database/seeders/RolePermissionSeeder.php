@@ -9,39 +9,39 @@ use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 
 
-class RolePermissionSeeder extends Seeder
-{
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
-    {
-        //
-        $permission = [
-            'manage hero section',
-            'manage menu',
-            'manage gallery',
-            'manage contact',
-        ];
+// class RolePermissionSeeder extends Seeder
+// {
+//     /**
+//      * Run the database seeds.
+//      */
+//     public function run(): void
+//     {
+//         //
+//         $permission = [
+//             'manage hero section',
+//             'manage menu',
+//             'manage gallery',
+//             'manage contact',
+//         ];
 
-        foreach ($permission as $permission) {
-            Permission::firstOrCreate(
-                [
-                    'name' => $permission
-                ]
-                );
-        }
+//         foreach ($permission as $permission) {
+//             Permission::firstOrCreate(
+//                 [
+//                     'name' => $permission
+//                 ]
+//                 );
+//         }
 
-        $superAdminRole = Role::firstOrCreate([
-                'name' => 'super_admin'
-            ]);
+//         $superAdminRole = Role::firstOrCreate([
+//                 'name' => 'super_admin'
+//             ]);
 
-        $user = User::create([
-            'name' => 'AdminDjingga',
-            'email' => 'super@admin.com',
-            'password' => bcrypt('12345678'),
-        ]);
+//         $user = User::create([
+//             'name' => 'AdminDjingga',
+//             'email' => 'super@admin.com',
+//             'password' => bcrypt('12345678'),
+//         ]);
 
-        $user->assignRole($superAdminRole);
-    }
-}
+//         $user->assignRole($superAdminRole);
+//     }
+// }

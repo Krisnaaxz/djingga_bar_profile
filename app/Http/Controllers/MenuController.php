@@ -12,7 +12,15 @@ class MenuController extends Controller
      */
     public function index()
     {
-        //
+        $menus = Menu::all();//ORM atau bisa juga pake query builder
+        // if role = admin return view admin.menu.index
+        // dd($menus); // debugging data
+        if (auth()->user()) {
+            return view('dashboard', compact('menus'));
+        }
+        else{
+            return view('menu.index', compact('menus'));//view: halaman menu di folder menu, data: sesuai tabel di db
+        }
     }
 
     /**
