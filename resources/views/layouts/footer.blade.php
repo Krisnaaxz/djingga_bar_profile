@@ -83,9 +83,11 @@
         <!-- Bottom Footer -->
         <div class="flex flex-col md:flex-row justify-between items-center">
             <div class="text-gray-400 text-sm mb-4 md:mb-0">
-                © {{ date('Y') }} Djingga Bar & Code. All rights reserved •
+                © {{ date('Y') }} Djingga Bar & Code  ||  All rights reserved
+            <!--
                 <a href="/terms-and-conditions" class="hover:text-white transition-colors">Terms and Conditions</a> •
                 <a href="/privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a>
+            -->
             </div>
         </div>
     </div>

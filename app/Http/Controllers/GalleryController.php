@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\HeroSection;
+use App\Models\Gallery;
 use Illuminate\Http\Request;
 
-class HeroSectionController extends Controller
+class GalleryController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -34,7 +34,7 @@ class HeroSectionController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(HeroSection $heroSection)
+    public function show(Gallery $gallery)
     {
         //
     }
@@ -42,7 +42,7 @@ class HeroSectionController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(HeroSection $heroSection)
+    public function edit(Gallery $gallery)
     {
         //
     }
@@ -50,7 +50,7 @@ class HeroSectionController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, HeroSection $heroSection)
+    public function update(Request $request, Gallery $gallery)
     {
         //
     }
@@ -58,7 +58,7 @@ class HeroSectionController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(HeroSection $heroSection)
+    public function destroy(Gallery $gallery)
     {
         //
     }
