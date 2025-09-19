@@ -31,7 +31,8 @@ Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index
 //POST, PUT, DELETE
 Route::post('/tambah-menu', [MenuController::class, 'store'])->name('menu.store');//simpan data menu
 Route::get('/menu/{id}', [MenuController::class, 'show'])->name('menu.show');//view detail menu
-Route::put('/menu', [MenuController::class, 'update'])->name('menu.update');//view detail menu
+Route::put('/menu', [MenuController::class, 'update'])->name('menu.update');//edit detail menu
 Route::delete('/hapus-menu/{id}', [MenuController::class, 'destroy'])->name('menu.destroy');//hapus data menu
+Route::post('/signature-menu/{id}', [MenuController::class, 'toggleSignature'])->name('menu.toggleSignature');//toggle signature menu
 
 require __DIR__.'/auth.php';

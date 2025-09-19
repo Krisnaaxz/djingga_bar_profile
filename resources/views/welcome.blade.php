@@ -33,7 +33,7 @@
             @endif
 
             @include('layouts/navbar')
-            @include('home')
+            @include('guest/home')
             @include('layouts/footer')
         </div>
     </body>

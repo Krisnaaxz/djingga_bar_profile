@@ -149,4 +149,26 @@ class MenuController extends Controller
         $prevMenu->delete();
         return response()->json(['success'=>'Item deleted successfully.']);
     }
+
+    // Toggle signature status
+    public function toggleSignature(Request $request, $id)
+{
+        try {
+            $menu = Menu::findOrFail($id);
+            $menu->isSignature = $request->isSignature;
+            $menu->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Signature menu status updated successfully',
+                'isSignature' => $menu->isSignature
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update signature menu status: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
 }

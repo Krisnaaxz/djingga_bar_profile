@@ -21,7 +21,7 @@
                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                         </div>
                         <div>
-                            <select id="categoryFilter" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <select id="categoryFilter" class="py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <option value="">All Categories</option>
                                 <option value="Coffee">Coffee</option>
                                 <option value="Drink">Drink</option>
@@ -47,7 +47,7 @@
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200" id="menuTableBody">
                                 @forelse($menus as $menu)
-                                <tr class="menu-row" data-category="{{ $menu->category }}" data-name="{{ strtolower($menu->name) }}">
+                                <tr class="menu-row" data-category="{{ $menu->category }}" data-name="{{ strtolower($menu->name) }}" data-menu-id="{{ $menu->id }}">
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <img src="{{ asset('storage/' . $menu->image) }}" alt="{{ $menu->name }}"
                                              class="w-16 h-16 object-cover rounded-lg">
@@ -71,11 +71,33 @@
                                     <td class="px-6 py-4 text-sm text-gray-500 max-w-xs truncate">
                                         {{ $menu->description }}
                                     </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                        <button onclick="editMenu({{ $menu->id }})"
-                                                class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</button>
-                                        <button onclick="deleteMenu({{ $menu->id }})"
-                                                class="text-red-600 hover:text-red-900">Delete</button>
+                                    <td class="pl-4 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex items-center space-x-4">
+                                            <!-- Edit & Delete Actions -->
+                                            <div class="flex items-center space-x-2">
+                                                <button onclick="editMenu({{ $menu->id }})"
+                                                        class="text-indigo-600 hover:text-indigo-900 px-2 py-1 rounded transition-colors">
+                                                    Edit
+                                                </button>
+                                                <span class="text-gray-300">|</span>
+                                                <button onclick="deleteMenu({{ $menu->id }})"
+                                                        class="text-red-600 hover:text-red-900 px-2 py-1 rounded transition-colors">
+                                                    Delete
+                                                </button>
+                                            </div>
+
+                                            <!-- Signature Checkbox Section -->
+                                            <div class="flex items-center bg-gray-50 px-3 py-2 rounded-lg border">
+                                                <input type="checkbox"
+                                                    id="signature_{{ $menu->id }}"
+                                                    class="signature-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                                                    {{ $menu->isSignature ? 'checked' : '' }}
+                                                    onchange="toggleSignature({{ $menu->id }}, this.checked)">
+                                                <label for="signature_{{ $menu->id }}" class="ml-2 text-sm text-gray-700 cursor-pointer font-medium  {{ $menu->isSignature ? 'text-green-600' : 'text-gray-700' }}">
+                                                    Signature ⭐
+                                                </label>
+                                            </div>
+                                        </div>
                                     </td>
                                 </tr>
                                 @empty
@@ -262,12 +284,78 @@
                 })
                 .then(response => response.json())
                 .then(data => {
-                    console.log(data); //debugging purpose
+                    // console.log(data); //debugging purpose
                     if (data.success) {
                         location.reload();
                     }
                 });
             }
+        }
+
+        function toggleSignature(menuId, isSignature) {
+            const row = document.querySelector(`tr[data-menu-id="${menuId}"]`);
+
+            fetch(`/signature-menu/${menuId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify({
+                    isSignature: isSignature
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data); //debugging purpose
+                if (data.success) {
+
+                    // Update checkbox visual state
+                    const checkbox = document.getElementById(`signature_${menuId}`);
+                    checkbox.checked = isSignature;
+
+                    // Update label color
+                    const label = checkbox.nextElementSibling;
+                    if (isSignature) {
+                        label.classList.remove('text-gray-700');
+                        label.classList.add('text-green-600', 'font-semibold');
+                    } else {
+                        label.classList.remove('text-green-600', 'font-semibold');
+                        label.classList.add('text-gray-700');
+                    }
+
+                    // Update visual state
+                    if (isSignature) {
+                        row.classList.add('signature-active');
+                    } else {
+                        row.classList.remove('signature-active');
+                    }
+
+                    // Optional: Show toast notification
+                    showToast(`Menu ${isSignature ? 'added to' : 'removed from'} signature collection`);
+                } else {
+                    // Revert checkbox state if failed
+                    document.getElementById(`signature_${menuId}`).checked = !isSignature;
+                    showToast('Error updating signature menu status', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById(`signature_${menuId}`).checked = !isSignature;
+                showToast('Error updating signature menu status', 'error');
+            });
+        }
+
+        function showToast(message, type = 'success') {
+            // Simple toast notification
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 px-4 py-2 rounded-md text-white z-50 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
         }
 
         // Form submission
