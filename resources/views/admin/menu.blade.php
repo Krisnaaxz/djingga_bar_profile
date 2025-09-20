@@ -148,10 +148,7 @@
                 <div class="px-6 py-4 border-b">
                     <h3 id="modalTitle" class="text-lg font-semibold text-gray-900">Add New Menu</h3>
                 </div>
-                <form id="menuForm" method="POST" action="{{isset($menu) ? route('menu.update') : route('menu.store') }}" enctype="multipart/form-data">
-                    @isset($menu)
-                        @method('PUT')
-                    @endisset
+                <form id="menuForm" method="POST" action="{{route('menu.store')}}" enctype="multipart/form-data">
                     @csrf
                     <div class="px-6 py-4 space-y-4">
                         <div>
@@ -243,7 +240,7 @@
             if (mode === 'create') {
                 document.getElementById('modalTitle').textContent = 'Add New Menu';
                 document.getElementById('menuForm').reset();
-                document.getElementById('menuId').value = '';
+                document.getElementById('menuId').value = null;
                 document.getElementById('currentImage').classList.add('hidden');
             }
         }
@@ -269,6 +266,19 @@
                         document.getElementById('currentImage').classList.remove('hidden');
                         document.getElementById('currentImage').querySelector('img').src = `/storage/${data.image}`;
                     }
+
+                    // Set form untuk update - gunakan named route dengan parameter
+                    document.getElementById('menuForm').action = `{{ route('menu.update', ':id') }}`.replace(':id', data.id);
+
+                    // Add method spoofing untuk PUT
+                    let methodInput = document.querySelector('input[name="_method"]');
+                    if (!methodInput) {
+                        methodInput = document.createElement('input');
+                        methodInput.type = 'hidden';
+                        methodInput.name = '_method';
+                        document.getElementById('menuForm').appendChild(methodInput);
+                    }
+                    methodInput.value = 'PUT';
 
                     openModal('edit', id);
                 });

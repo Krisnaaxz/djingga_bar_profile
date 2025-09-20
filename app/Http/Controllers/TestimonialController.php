@@ -12,7 +12,15 @@ class TestimonialController extends Controller
      */
     public function index()
     {
-        //
+        $testimonial = Testimonial::all();//ORM atau bisa juga pake query builder
+        // if role = admin return view admin.menu.index
+        // dd($menus); // debugging data
+        if (auth()->user()) {
+            return view('admin.testimoni', compact('testimonials'));//view: halaman menu di folder menu, data: sesuai tabel di db
+        }
+        else{
+            return view('welcome');//view: halaman menu di folder menu, data: sesuai tabel di db
+        }
     }
 
     /**
