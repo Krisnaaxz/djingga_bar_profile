@@ -12,9 +12,7 @@ class TestimonialController extends Controller
      */
     public function index()
     {
-        $testimonial = Testimonial::all();//ORM atau bisa juga pake query builder
-        // if role = admin return view admin.menu.index
-        // dd($menus); // debugging data
+        $testimonials = Testimonial::all();//ORM atau bisa juga pake query builder
         if (auth()->user()) {
             return view('admin.testimoni', compact('testimonials'));//view: halaman menu di folder menu, data: sesuai tabel di db
         }
@@ -36,15 +34,31 @@ class TestimonialController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // dd($request->all()); // debugging data
+        $request->validate([
+            'name' => 'required|string|min:2|max:255',
+            'message' => 'required|string',
+        ],
+        [
+            'name.required' => 'Nama wajib diisi.',
+            'name.min' => 'Nama minimal 2 karakter.',
+            'message.required' => 'Testimoni wajib diisi.',
+        ]);
+
+        Testimonial::create([
+            'name' => $request->name,
+            'message' => $request->message,
+        ]);
+        return redirect()->route('testimoni.index')->with('success', 'Testimoni created successfully.');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Testimonial $testimonial)
+    public function show($id)
     {
-        //
+        $testimonial = Testimonial::findOrFail($id);
+        return response()->json($testimonial);
     }
 
     /**
@@ -60,14 +74,51 @@ class TestimonialController extends Controller
      */
     public function update(Request $request, Testimonial $testimonial)
     {
-        //
+        $prevTesti = Testimonial::findOrFail($request->id);
+
+        $request->validate([
+            'name' => 'required|string|min:2|max:255',
+            'message' => 'required|string',
+        ], [
+            'name.required' => 'Nama wajib diisi.',
+            'name.min' => 'Nama minimal 2 karakter.',
+            'message.required' => 'Testimoni wajib diisi.',
+        ]);
+
+        $prevTesti->update([
+            'name' => $request->name,
+            'message' => $request->message,
+        ]);
+
+        return redirect()->route('testimoni.index')->with('success', `Testimonial has been successfully updated!`);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Testimonial $testimonial)
+    public function destroy($id)
     {
-        //
+        $prevTesti = Testimonial::findOrFail($id);
+        $prevTesti->delete();
+        return response()->json(['success'=>'Item deleted successfully.']);
+        /*
+        try {
+
+            $testimonial = Testimonial::findOrFail($id);
+            $testimonialName = $testimonial->name;
+
+            $testimonial->delete();
+
+            return response()->json([
+                'success' => true,
+                'message' => "Testimonial from \"{$testimonialName}\" has been successfully deleted!"
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to delete testimonial: ' . $e->getMessage()
+            ], 500);
+        }
+        */
     }
 }

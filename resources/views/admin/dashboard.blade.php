@@ -45,7 +45,7 @@
                                 </div>
                             </div>
                             <div class="ml-4">
-                                <div class="text-3xl font-bold text-gray-900">{{ $testimoniCount ?? 0 }}</div>
+                                <div class="text-3xl font-bold text-gray-900">{{ $testimonials->count() ?? 0 }}</div>
                                 <div class="text-sm font-medium text-gray-500">Total Testimoni</div>
                             </div>
                         </div>

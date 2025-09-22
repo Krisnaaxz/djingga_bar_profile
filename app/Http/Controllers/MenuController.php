@@ -103,7 +103,7 @@ class MenuController extends Controller
             'description' => 'required|string',
             'category' => 'required|string',
             'price' => 'required|numeric|min:1',
-            'image' => 'required|image|max:2048', // Maksimum ukuran file 2MB
+            'image' => 'nullable|image|max:2048', // Ubah dari 'required' ke 'nullable'
         ],
         [
             'name.required' => 'Nama menu wajib diisi.',
@@ -116,23 +116,38 @@ class MenuController extends Controller
             'image.image' => 'File yang diunggah harus berupa gambar.',
             'image.max' => 'Ukuran gambar maksimal 2MB.',
         ]);
-        //hapus image lama
-        if (Storage::disk('public')->exists($prevMenu->image)) {
-            Storage::disk('public')->delete($prevMenu->image);
-        }
-        //simpan image baru
-        $image = $request->file('image');
-        $imageName = time() . '_' . $image->getClientOriginalName();
-        $path = $image->storeAs('menuImages', $imageName, 'public');
 
-        //update data ke database
-        $prevMenu->update([
-            'name' => $request->name,
-            'description' => $request->description,
-            'category' => $request->category,
-            'price' => $request->price,
-            'image' => $path,
-        ]);
+        // Hanya update image jika ada file baru yang diupload
+        if ($request->hasFile('image')) {
+            // Hapus image lama jika ada
+            if (Storage::disk('public')->exists($prevMenu->image)) {
+                Storage::disk('public')->delete($prevMenu->image);
+            }
+
+            // Simpan image baru
+            $image = $request->file('image');
+            $imageName = time() . '_' . $image->getClientOriginalName();
+            $path = $image->storeAs('menuImages', $imageName, 'public');
+
+            // Update data dengan image baru
+            $prevMenu->update([
+                'name' => $request->name,
+                'description' => $request->description,
+                'category' => $request->category,
+                'price' => $request->price,
+                'image' => $path,
+            ]);
+        } else {
+            // Update data tanpa mengubah image
+            $prevMenu->update([
+                'name' => $request->name,
+                'description' => $request->description,
+                'category' => $request->category,
+                'price' => $request->price,
+                // image tidak diupdate
+            ]);
+        }
+
         return redirect()->route('menu.index')->with('success', 'Menu item updated successfully.');
     }
 

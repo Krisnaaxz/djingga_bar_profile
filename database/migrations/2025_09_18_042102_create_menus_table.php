@@ -20,7 +20,6 @@ return new class extends Migration
             $table->enum('category', ['Coffee', 'Drink', 'Local Food', 'Western Food', 'Steak']);
             $table->text('image');
             $table->boolean('isSignature')->default(false);
-            $table->softDeletes();
             $table->timestamps();
         });
     }

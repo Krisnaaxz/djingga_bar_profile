@@ -4,8 +4,10 @@ namespace Database\Seeders;
 
 use App\Models\Menu;
 use App\Models\User;
+use App\Models\Testimonial;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use PHPUnit\Event\Code\Test;
 
 class DatabaseSeeder extends Seeder
 {
@@ -24,6 +26,10 @@ class DatabaseSeeder extends Seeder
             'price' => 30000,
             'isSignature' => true,
             'image' => 'espresso.jpg',
+        ]);
+        Testimonial::create([
+            'name' = 'John Doe',
+            'message' = 'Great coffee and ambiance! Highly recommend to everyone.',
         ]);
     }
 
