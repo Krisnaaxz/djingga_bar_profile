@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('home');
 
 //admin
 Route::get('/admin', function () {
@@ -30,11 +30,11 @@ Route::middleware('auth')->group(function () {
 //guest-about
 Route::get('/about', function () {
     return view('about.index');
-});
+})->name('about');
 //guest-contact
 Route::get('/contact', function () {
     return view('contact.index');
-});
+})->name('contact');
 
 //MENU
 Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');//view menu
