@@ -26,7 +26,7 @@
                             </div>
                         </div>
                         <div class="mt-4">
-                            <a href="/admin/menu" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                            <a href="/menu" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
                                 View all menu →
                             </a>
                         </div>
@@ -50,7 +50,7 @@
                             </div>
                         </div>
                         <div class="mt-4">
-                            <a href="/admin/testimoni" class="text-green-600 hover:text-green-800 text-sm font-medium">
+                            <a href="/testimoni" class="text-green-600 hover:text-green-800 text-sm font-medium">
                                 View all testimoni →
                             </a>
                         </div>
@@ -69,12 +69,12 @@
                                 </div>
                             </div>
                             <div class="ml-4">
-                                <div class="text-3xl font-bold text-gray-900">{{ $galleryCount ?? 0 }}</div>
+                                <div class="text-3xl font-bold text-gray-900">{{ $galleries->count() ?? 0 }}</div>
                                 <div class="text-sm font-medium text-gray-500">Total Gallery</div>
                             </div>
                         </div>
                         <div class="mt-4">
-                            <a href="/admin/gallery" class="text-purple-600 hover:text-purple-800 text-sm font-medium">
+                            <a href="/gallery" class="text-purple-600 hover:text-purple-800 text-sm font-medium">
                                 View all gallery →
                             </a>
                         </div>

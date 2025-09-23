@@ -124,7 +124,7 @@
                             <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                             </svg>
-                            <h3 class="mt-2 text-sm font-medium text-gray-900">No gallery items</h3>
+                            <h3 class="mt-2 text-sm font-medium text-gray-900">No gallery items found</h3>
                             <p class="mt-1 text-sm text-gray-500">Get started by adding your first Instagram content.</p>
                             <div class="mt-6">
                                 <button onclick="openModal('create')" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
@@ -147,7 +147,7 @@
             </div>
 
             <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
-                <form id="galleryForm" method="POST" action="{{ route('gallery.store') }}">
+                <form id="galleryForm" method="POST" action="{{ route('gallery.store') }}" enctype="multipart/form-data">
                     @csrf
                     <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
                         <div class="sm:flex sm:items-start">
@@ -172,23 +172,6 @@
                                             class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                             placeholder="https://www.instagram.com/p/...">
                                     </div>
-                                    <!-- TAMBAH: Manual Image URL Input -->
-                                    <div>
-                                        <label for="galleryImageUrl" class="block text-sm font-medium text-gray-700 mb-2">Image URL</label>
-                                        <input type="url" id="galleryImageUrl" name="image_url"
-                                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                                            placeholder="Paste direct image URL here (optional)">
-                                        <p class="mt-1 text-xs text-gray-500">Right-click on Instagram image → Copy image address</p>
-                                    </div>
-
-                                    <!-- TAMBAH: Image Preview -->
-                                    <div id="imagePreview" class="hidden">
-                                        <label class="block text-sm font-medium text-gray-700 mb-2">Image Preview</label>
-                                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-4">
-                                            <img id="previewImg" src="" alt="Preview" class="max-w-full h-32 object-cover mx-auto rounded">
-                                        </div>
-                                    </div>
-
                                     <div class="flex items-center">
                                         <input type="checkbox" id="galleryIsActive" name="isActive" checked
                                                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
@@ -283,9 +266,10 @@
         }
 
         function editGallery(id) {
-            console.log('Editing gallery ID:', id); // Debug log
+            // console.log('Editing gallery ID:', id); // Debug log
 
-            fetch(`{{ url('/gallery') }}/${id}`)
+            // fetch(`{{ url('/gallery') }}/${id}`)
+            fetch(`/gallery/${id}`)
                 .then(response => {
                     console.log('Response status:', response.status); // Debug log
                     if (!response.ok) {
@@ -310,7 +294,10 @@
                         preview.classList.remove('hidden');
                     }
 
-                    document.getElementById('galleryForm').action = `{{ url('/gallery') }}/${data.id}`;
+                    // document.getElementById('galleryForm').action = `{{ url('/gallery') }}/${data.id}`;
+                    // Set form untuk update - gunakan named route dengan parameter
+                    document.getElementById('galleryForm').action = `{{ route('gallery.update', ':id') }}`.replace(':id', data.id);
+
 
                     let methodInput = document.querySelector('input[name="_method"]');
                     if (!methodInput) {

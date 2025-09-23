@@ -18,7 +18,7 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     <!-- Header Stats -->
-                    <div class="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4">
+                    <div class="mb-6 bg-gradient-to-r from-blue-50 to-pink-50 rounded-lg p-4">
                         <div class="flex items-center justify-between">
                             <div>
                                 <h3 class="text-lg font-semibold text-gray-800">Total Testimonials</h3>
@@ -94,10 +94,10 @@
                         </div>
                         @else
                         <div class="px-6 py-8 text-center">
-                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-3.582 8-8 8a8.013 8.013 0 01-7-4L5 9h.01M21 12c0-4.418-3.582-8-8-8C8.41 4 4 8.418 4 12"></path>
+                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14,17H17L19,13V7H13V13H16M6,17H9L11,13V7H5V13H8L6,17Z"/>
                             </svg>
-                            <h3 class="mt-2 text-sm font-medium text-gray-900">No testimonials</h3>
+                            <h3 class="mt-2 text-sm font-medium text-gray-900">No testimonial items found</h3>
                             <p class="mt-1 text-sm text-gray-500">Get started by adding your first testimonial.</p>
                             <div class="mt-6">
                                 <button onclick="openModal('create')" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">

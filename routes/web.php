@@ -1,11 +1,12 @@
 <?php
 
-use App\Http\Controllers\GalleryController;
-use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\MenuController;
 use App\Http\Controllers\TestimonialController;
+use App\Http\Controllers\GalleryController;
 use App\Models\Menu;
 use App\Models\Testimonial;
+use App\Models\Gallery;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,7 +17,8 @@ Route::get('/', function () {
 Route::get('/admin', function () {
     $menus = Menu::all();
     $testimonials = Testimonial::all();
-    return view('admin.dashboard', compact(['menus', 'testimonials']));
+    $galleries = Gallery::all();
+    return view('admin.dashboard', compact(['menus', 'testimonials', 'galleries']));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
