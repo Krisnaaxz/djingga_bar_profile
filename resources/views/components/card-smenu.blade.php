@@ -1,4 +1,4 @@
-<div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center">
+<div class="bg-white rounded-lg shadow-xl p-6 flex flex-col items-center lg:h-full md:h-full">
     <img src="{{ $image ?? asset('images/default-menu.jpg') }}" alt="{{ $title ?? 'Signature Menu' }}" class="w-auto h-30 object-cover mb-4">
     <div class="flex flex-col justify-end flex-1 w-full">
         <h3 class="text-xl font-semibold mb-2 text-gray-800 text-center">{{ $title ?? 'Signature Menu' }}</h3>

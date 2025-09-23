@@ -57,12 +57,12 @@
 
                 <!-- Menu Grid -->
                 <div class="flex-1">
-                    <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="bg-white rounded-lg shadow-md p-6 h-full">
                         <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             @foreach ($menus as $menu)
                                 <div class="menu-item" data-category="{{ $menu->category}}">
                                     <x-card-smenu
-                                        :image="asset('images/' . $menu->image)"
+                                        :image="asset('storage/' . $menu->image)"
                                         :title="$menu->name"
                                         :description="$menu->description"
                                         :price="'Rp ' . number_format($menu->price, 0, ',', '.')"
@@ -74,11 +74,17 @@
 
                         <!-- No results message -->
                         <div id="no-results" class="hidden text-center py-12">
-                            <div class="text-gray-400 text-lg">
+                            <div class="text-gray-400">
+                                <!-- Icon Shopping Cart Kosong -->
                                 <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.004-5.824-2.412M15 11V9a6 6 0 10-12 0v2a4 4 0 008 0 6 6 0 004 0z"></path>
+                                    <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h8"/>
                                 </svg>
-                                <p>No menu items found in this category.</p>
+                                <h3 class="text-xl font-semibold text-gray-700 mb-2">No Menu Found</h3>
+                                <p class="text-gray-500 leading-relaxed">
+                                    Sorry, we couldn't find any menu items in this category.<br>
+                                    Please try selecting a different category.
+                                </p>
                             </div>
                         </div>
                     </div>
