@@ -8,9 +8,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Gallery extends Model
 {
-        use HasFactory, SoftDeletes;
+        use HasFactory;
 
         protected $fillable = [
+        'title',
         'url',
+        'image',
+        'isActive',
     ];
 }

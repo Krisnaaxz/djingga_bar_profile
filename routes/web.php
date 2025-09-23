@@ -25,16 +25,16 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');//hapus data profile
 });
 
-//about
+//guest-about
 Route::get('/about', function () {
     return view('about.index');
 });
-
-//Route::resource('menu', MenuController::class);
-Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');//view gallery
+//guest-contact
+Route::get('/contact', function () {
+    return view('contact.index');
+});
 
 //MENU
-//POST, PUT, DELETE
 Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');//view menu
 Route::post('/tambah-menu', [MenuController::class, 'store'])->name('menu.store');//simpan data menu
 Route::get('/menu/{id}', [MenuController::class, 'show'])->name('menu.show');//view detail menu
@@ -48,5 +48,13 @@ Route::post('/testimoni', [TestimonialController::class, 'store'])->name('testim
 Route::get('/testimoni/{id}', [TestimonialController::class, 'show'])->name('testimoni.show');
 Route::put('/testimoni/{id}', [TestimonialController::class, 'update'])->name('testimoni.update');
 Route::delete('/testimoni/{id}', [TestimonialController::class, 'destroy'])->name('testimoni.destroy');
+
+//GALLERY
+Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');//view gallery
+Route::post('/gallery', [GalleryController::class, 'store'])->name('gallery.store');//simpan data gallery
+Route::get('/gallery/{id}', [GalleryController::class, 'show'])->name('gallery.show');//view detail gallery
+Route::put('/gallery/{id}', [GalleryController::class, 'update'])->name('gallery.update');//edit data gallery
+Route::delete('/gallery/{id}', [GalleryController::class, 'destroy'])->name('gallery.destroy');//hapus data gallery
+
 
 require __DIR__.'/auth.php';

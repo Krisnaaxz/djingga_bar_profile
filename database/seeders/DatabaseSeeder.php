@@ -27,9 +27,22 @@ class DatabaseSeeder extends Seeder
             'isSignature' => true,
             'image' => 'espresso.jpg',
         ]);
+        Menu::create([
+            'name' => 'Cappuccino',
+            'description' => 'Espresso with steamed milk and foam.',
+            'category' => 'Coffee',
+            'price' => 35000,
+            'isSignature' => false,
+            'image' => 'cappuccino.jpg',
+        ]);
+        User::create([
+            'name' => 'Admin',
+            'email' => 'super@admin.com',
+            'password' => bcrypt('12345678'), // password
+        ]);
         Testimonial::create([
-            'name' = 'John Doe',
-            'message' = 'Great coffee and ambiance! Highly recommend to everyone.',
+            'name' => 'John Doe',
+            'message' => 'Great coffee and ambiance!',
         ]);
     }
 

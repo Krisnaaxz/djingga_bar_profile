@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('galleries', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
             $table->text('url');
+            $table->text('image');
+            $table->boolean('isActive')->default(true);
             $table->timestamps();
         });
     }
