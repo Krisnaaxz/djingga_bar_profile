@@ -90,7 +90,7 @@ class TestimonialController extends Controller
             'message' => $request->message,
         ]);
 
-        return redirect()->route('testimoni.index')->with('success', `Testimonial has been successfully updated!`);
+        return redirect()->route('testimoni.index')->with('success', 'Testimonial has been successfully updated!');
     }
 
     /**

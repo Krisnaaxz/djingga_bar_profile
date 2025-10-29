@@ -14,6 +14,57 @@
         </div>
     </x-slot>
 
+    <!-- Success & Error Notifications -->
+    @if(session('success'))
+        <div id="successNotification" class="fixed top-4 right-4 z-50 max-w-md animate-slide-in">
+            <div class="bg-white rounded-lg shadow-lg border-l-4 border-green-500 p-4">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3 flex-1">
+                        <p class="text-sm font-medium text-gray-900">Success!</p>
+                        <p class="mt-1 text-sm text-gray-600">{{ session('success') }}</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 flex-shrink-0">
+                        <svg class="w-5 h-5 text-gray-400 hover:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div id="errorNotification" class="fixed top-4 right-4 z-50 max-w-md animate-slide-in">
+            <div class="bg-white rounded-lg shadow-lg border-l-4 border-red-500 p-4">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3 flex-1">
+                        <p class="text-sm font-medium text-gray-900">Error!</p>
+                        <ul class="mt-1 text-sm text-gray-600 list-disc list-inside">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 flex-shrink-0">
+                        <svg class="w-5 h-5 text-gray-400 hover:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    @endif
+
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
@@ -143,17 +194,14 @@
                         </div>
                     @endif
                     </div>
-{{--
-                    <!-- Pagination -->
-                    @if($menus->hasPages())
-                    <div class="mt-6">
-                        {{ $menus->links() }}
-                    </div>
-                    @endif --}}
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
 {{-- TAMBAHKAN STYLE UNTUK ERROR NOTIFICATION --}}
     @if ($errors->any()) /
         @foreach ($errors->all() as $error)
@@ -162,13 +210,6 @@
                 <span class="block sm:inline">{{ $error }}</span>
             </div>
         @endforeach
-    @endif
-{{-- TAMBAHKAN STYLE UNTUK SUCCESS NOTIFICATION --}}
-    @if (session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
-            <strong class="font-bold">Success!</strong>
-            <span class="block sm:inline">{{ session('success') }}</span>
-        </div>
     @endif
     <!-- Modal for Create/Edit -->
     <div id="menuModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
@@ -323,10 +364,18 @@
                 })
                 .then(response => response.json())
                 .then(data => {
-                    // console.log(data); //debugging purpose
                     if (data.success) {
-                        location.reload();
+                        showToast('Menu item deleted successfully!', 'success');
+                        setTimeout(() => {
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        showToast(data.message || 'Failed to delete menu item', 'error');
                     }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showToast('An error occurred while deleting the menu item', 'error');
                 });
             }
         }
@@ -363,70 +412,91 @@
                         label.classList.add('text-gray-700');
                     }
 
-                    // Update visual state
-                    if (isSignature) {
-                        row.classList.add('signature-active');
-                    } else {
-                        row.classList.remove('signature-active');
-                    }
-
                     // Optional: Show toast notification
-                    showToast(`Menu ${isSignature ? 'added to' : 'removed from'} signature collection`);
+                    showToast(`Menu ${isSignature ? 'marked as signature' : 'unmarked as signature'}`, 'success');
                 } else {
                     // Revert checkbox state if failed
                     document.getElementById(`signature_${menuId}`).checked = !isSignature;
-                    showToast('Error updating signature menu status', 'error');
+                    showToast(data.message || 'Failed to update signature status', 'error');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
                 document.getElementById(`signature_${menuId}`).checked = !isSignature;
-                showToast('Error updating signature menu status', 'error');
+                showToast('An error occurred while updating signature status', 'error');
             });
         }
 
-        function showToast(message, type = 'success') {
-            // Simple toast notification
-            const toast = document.createElement('div');
-            toast.className = `fixed top-4 right-4 px-4 py-2 rounded-md text-white z-50 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
-            toast.textContent = message;
-            document.body.appendChild(toast);
+        // Auto-hide notifications after 5 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            const notifications = document.querySelectorAll('#successNotification, #errorNotification');
+            notifications.forEach(notification => {
+                setTimeout(() => {
+                    notification.classList.add('animate-slide-out');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }, 5000);
+            });
+        });
 
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+
+            const toast = document.createElement('div');
+            toast.className = `flex items-start max-w-md w-full bg-white rounded-lg shadow-lg border-l-4 p-4 animate-slide-in ${
+                type === 'success' ? 'border-green-500' :
+                type === 'error' ? 'border-red-500' :
+                type === 'warning' ? 'border-yellow-500' :
+                'border-blue-500'
+            }`;
+
+            const iconColor = type === 'success' ? 'text-green-500' :
+                            type === 'error' ? 'text-red-500' :
+                            type === 'warning' ? 'text-yellow-500' :
+                            'text-blue-500';
+
+            const iconPath = type === 'success' ?
+                'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' :
+                type === 'error' ?
+                'M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' :
+                type === 'warning' ?
+                'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z' :
+                'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z';
+
+            toast.innerHTML = `
+                <div class="flex-shrink-0">
+                    <svg class="w-6 h-6 ${iconColor}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${iconPath}"/>
+                    </svg>
+                </div>
+                <div class="ml-3 flex-1">
+                    <p class="text-sm font-medium text-gray-900">${type.charAt(0).toUpperCase() + type.slice(1)}!</p>
+                    <p class="mt-1 text-sm text-gray-600">${message}</p>
+                </div>
+                <button onclick="removeToast(this)" class="ml-4 flex-shrink-0">
+                    <svg class="w-5 h-5 text-gray-400 hover:text-gray-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            `;
+
+            container.appendChild(toast);
+
+            // Auto remove after 5 seconds
             setTimeout(() => {
-                toast.remove();
-            }, 3000);
+                removeToast(toast);
+            }, 5000);
         }
 
-        // Form submission
-        // document.getElementById('menuForm').addEventListener('submit', function(e) {
-        //     e.preventDefault();
-
-        //     const formData = new FormData(this);
-        //     const menuId = document.getElementById('menuId').value;
-        //     const url = menuId ? `/admin/menu/${menuId}` : '/admin/menu';
-        //     const method = menuId ? 'PUT' : 'POST';
-
-        //     if (method === 'PUT') {
-        //         formData.append('_method', 'PUT');
-        //     }
-
-        //     fetch(url, {
-        //         method: 'POST',
-        //         body: formData,
-        //         headers: {
-        //             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-        //         }
-        //     })
-        //     .then(response => response.json())
-        //     .then(data => {
-        //         if (data.success) {
-        //             closeModal();
-        //             location.reload();
-        //         } else {
-        //             alert('Error: ' + data.message);
-        //         }
-        //     });
-        // });
+        function removeToast(element) {
+            const toast = element.tagName === 'BUTTON' ? element.parentElement : element;
+            toast.classList.remove('animate-slide-in');
+            toast.classList.add('animate-slide-out');
+            setTimeout(() => {
+                toast.remove();
+            }, 300);
+        }
 
         // Close modal when clicking outside
         document.getElementById('menuModal').addEventListener('click', function(e) {
