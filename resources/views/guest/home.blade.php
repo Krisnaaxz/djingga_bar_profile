@@ -97,39 +97,58 @@
             @endphp
 
             @if($testimonials->count() > 0)
-                <div class="flex justify-center">
-                    <!-- Desktop: Horizontal Scroll -->
-                    <div class="hidden md:block">
-                        <div class="overflow-x-auto scrollbar-hide">
-                            <div class="flex space-x-6 pb-4 px-4" style="width: max-content;">
+                @if($testimonials->count() <= 4)
+                    {{-- Grid layout untuk 4 atau kurang testimoni --}}
+                    <div class="flex justify-center">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl">
+                            @foreach($testimonials as $testimonial)
+                                <x-cad-testi
+                                    :description="$testimonial->message"
+                                    :author="$testimonial->name"
+                                />
+                            @endforeach
+                        </div>
+                    </div>
+                @else
+                    {{-- Horizontal scroll untuk lebih dari 4 testimoni --}}
+                    <div class="relative">
+                        <div id="testimonialScroller" class="overflow-x-auto scrollbar-autohide">
+                            <div class="flex space-x-6 pb-4 px-4 md:px-8" style="width: max-content;">
                                 @foreach($testimonials as $testimonial)
-                                    <x-cad-testi
-                                        :description="$testimonial->message"
-                                        :author="$testimonial->name"
-                                    />
+                                    <div class="flex-shrink-0 w-80">
+                                        <x-cad-testi
+                                            :description="$testimonial->message"
+                                            :author="$testimonial->name"
+                                        />
+                                    </div>
                                 @endforeach
                             </div>
                         </div>
                     </div>
 
-                    <!-- Mobile: Grid Layout -->
-                    <div class="md:hidden grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        @foreach($testimonials->take(4) as $testimonial)
-                            <x-cad-testi
-                                :description="$testimonial->message"
-                                :author="$testimonial->name"
-                            />
-                        @endforeach
-                    </div>
+                    <script>
+                        // Auto-hide scrollbar functionality
+                        (function() {
+                            const scroller = document.getElementById('testimonialScroller');
+                            let scrollTimeout;
 
-                    @if($testimonials->count() > 4)
-                        <div class="text-center mt-8 md:hidden">
-                            <button class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200">
-                                View More Reviews
-                            </button>
-                        </div>
-                    @endif
-                </div>
+                            if (scroller) {
+                                scroller.addEventListener('scroll', function() {
+                                    // Add 'scrolling' class when scrolling
+                                    scroller.classList.add('scrolling');
+
+                                    // Clear previous timeout
+                                    clearTimeout(scrollTimeout);
+
+                                    // Remove 'scrolling' class after scrolling stops (1 second)
+                                    scrollTimeout = setTimeout(function() {
+                                        scroller.classList.remove('scrolling');
+                                    }, 1000);
+                                });
+                            }
+                        })();
+                    </script>
+                @endif
             @else
                 {{-- Empty State --}}
                 <div class="text-center py-16">

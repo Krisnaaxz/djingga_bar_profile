@@ -1,3 +1,56 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Custom Scrollbar Styles */
+@layer utilities {
+    /* Webkit browsers (Chrome, Safari, Edge) - Hidden by default */
+    .scrollbar-autohide::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .scrollbar-autohide::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .scrollbar-autohide::-webkit-scrollbar-thumb {
+        background: transparent;
+        border-radius: 9999px;
+        transition: background-color 0.3s ease;
+    }
+
+    /* Show scrollbar on hover */
+    .scrollbar-autohide:hover::-webkit-scrollbar-thumb {
+        @apply bg-blue-400;
+    }
+
+    .scrollbar-autohide:hover::-webkit-scrollbar-thumb:hover {
+        @apply bg-blue-600;
+    }
+
+    /* Show scrollbar when actively scrolling */
+    .scrollbar-autohide.scrolling::-webkit-scrollbar-track {
+        @apply bg-gray-100 rounded-full;
+    }
+
+    .scrollbar-autohide.scrolling::-webkit-scrollbar-thumb {
+        @apply bg-blue-500 rounded-full;
+    }
+
+    /* Firefox - Hidden by default */
+    .scrollbar-autohide {
+        scrollbar-width: thin;
+        scrollbar-color: transparent transparent;
+        transition: scrollbar-color 0.3s ease;
+    }
+
+    /* Firefox - Show on hover */
+    .scrollbar-autohide:hover {
+        scrollbar-color: rgb(117, 117, 117) rgb(243 244 246);
+    }
+
+    /* Smooth scrolling */
+    .overflow-x-auto {
+        scroll-behavior: smooth;
+    }
+}
