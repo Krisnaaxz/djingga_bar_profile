@@ -1,6 +1,6 @@
 {{-- NAVBAR --}}
 <nav class="w-full fixed top-0 left-0 right-0 z-50 bg-gray-800 shadow-lg">
-    <div class="mx-auto max-w-7xl px-2 lg:px-8 flex sm:justify-between">
+    <div class="mx-auto max-w-7xl px-2 lg:px-8 flex sm:justify-between gap-8">
         <div class="flex h-20 justify-between w-full">
             <!-- Mobile menu button -->
             <div class="flex justify-between sm:hidden">

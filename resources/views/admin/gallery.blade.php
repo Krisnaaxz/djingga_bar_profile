@@ -41,8 +41,8 @@
                         </div>
 
                         @if($galleries->count() > 0)
-                        <div class="p-6">
-                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="p-6 flex">
+                            <div class="flex grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8 max-w-6xl">
                                 @foreach($galleries as $gallery)
                                 <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 group hover:shadow-lg transition-shadow duration-300" data-gallery-id="{{ $gallery->id }}">
                                     <!-- Image -->
@@ -171,7 +171,33 @@
                                         <input type="url" id="galleryUrl" name="url" required
                                             class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                             placeholder="https://www.instagram.com/p/...">
+                                        <p class="mt-1 text-xs text-gray-500">Link ke Instagram post asli</p>
                                     </div>
+
+                                    <div>
+                                        <label for="galleryImage" class="block text-sm font-medium text-gray-700 mb-2">
+                                            Preview Image <span id="imageRequiredLabel" class="text-red-600">*</span>
+                                        </label>
+                                        <input type="file" id="galleryImage" name="image" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+                                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        <p class="mt-1 text-xs text-gray-500">Upload foto preview (max 5MB). Format: JPEG, PNG, GIF, WebP</p>
+                                        
+                                        <!-- Image Preview -->
+                                        <div id="imagePreviewContainer" class="mt-3 hidden">
+                                            <img id="imagePreview" src="" alt="Preview" class="max-w-full h-48 rounded-lg border border-gray-300 object-cover">
+                                            <button type="button" onclick="clearImagePreview()" class="mt-2 text-sm text-red-600 hover:text-red-800">
+                                                Remove image
+                                            </button>
+                                        </div>
+                                        
+                                        <!-- Existing Image Display (for edit mode) -->
+                                        <div id="existingImageContainer" class="mt-3 hidden">
+                                            <p class="text-xs text-gray-600 mb-2">Current image:</p>
+                                            <img id="existingImage" src="" alt="Current" class="max-w-full h-48 rounded-lg border border-gray-300 object-cover">
+                                            <p class="mt-2 text-xs text-gray-500">Upload new image to replace</p>
+                                        </div>
+                                    </div>
+
                                     <div class="flex items-center">
                                         <input type="checkbox" id="galleryIsActive" name="isActive" checked
                                                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
@@ -229,25 +255,6 @@
             document.head.appendChild(meta);
         }
 
-        document.getElementById('galleryImageUrl').addEventListener('input', function() {
-            const imageUrl = this.value;
-            const preview = document.getElementById('imagePreview');
-            const previewImg = document.getElementById('previewImg');
-
-            if (imageUrl && isValidUrl(imageUrl)) {
-                previewImg.src = imageUrl;
-                previewImg.onload = function() {
-                    preview.classList.remove('hidden');
-                };
-                previewImg.onerror = function() {
-                    preview.classList.add('hidden');
-                    alert('Invalid image URL or image not accessible');
-                };
-            } else {
-                preview.classList.add('hidden');
-            }
-        });
-
         function openModal(mode, galleryId = null) {
             document.getElementById('galleryModal').classList.remove('hidden');
 
@@ -257,6 +264,12 @@
                 document.getElementById('galleryId').value = '';
                 document.getElementById('galleryForm').action = '{{ route("gallery.store") }}';
                 document.getElementById('galleryIsActive').checked = true;
+                
+                // Reset image preview
+                clearImagePreview();
+                document.getElementById('existingImageContainer').classList.add('hidden');
+                document.getElementById('imageRequiredLabel').classList.remove('hidden');
+                document.getElementById('galleryImage').required = true;
 
                 const methodInput = document.querySelector('input[name="_method"]');
                 if (methodInput) {
@@ -285,16 +298,20 @@
                     document.getElementById('galleryTitle').value = data.title || '';
                     document.getElementById('galleryUrl').value = data.url;
                     document.getElementById('galleryIsActive').checked = data.isActive ?? true;
-
-                    //Trigger preview jika ada image
-                    if (data.image && isValidUrl(data.image)) {
-                        const previewImg = document.getElementById('previewImg');
-                        const preview = document.getElementById('imagePreview');
-                        previewImg.src = data.image;
-                        preview.classList.remove('hidden');
+                    
+                    // Show existing image if available
+                    if (data.image) {
+                        document.getElementById('existingImage').src = data.image;
+                        document.getElementById('existingImageContainer').classList.remove('hidden');
+                    } else {
+                        document.getElementById('existingImageContainer').classList.add('hidden');
                     }
+                    
+                    // Clear preview and make image optional for update
+                    clearImagePreview();
+                    document.getElementById('imageRequiredLabel').classList.add('hidden');
+                    document.getElementById('galleryImage').required = false;
 
-                    // document.getElementById('galleryForm').action = `{{ url('/gallery') }}/${data.id}`;
                     // Set form untuk update - gunakan named route dengan parameter
                     document.getElementById('galleryForm').action = `{{ route('gallery.update', ':id') }}`.replace(':id', data.id);
 
@@ -361,6 +378,46 @@
                 closeModal();
             }
         });
+
+        // Image preview functionality
+        document.getElementById('galleryImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Validate file size (5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must not exceed 5MB!');
+                    this.value = '';
+                    clearImagePreview();
+                    return;
+                }
+                
+                // Validate file type
+                const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+                if (!validTypes.includes(file.type)) {
+                    alert('Invalid file type! Please upload JPEG, PNG, GIF, or WebP image.');
+                    this.value = '';
+                    clearImagePreview();
+                    return;
+                }
+                
+                // Show preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imagePreview').src = e.target.result;
+                    document.getElementById('imagePreviewContainer').classList.remove('hidden');
+                    document.getElementById('existingImageContainer').classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                clearImagePreview();
+            }
+        });
+
+        function clearImagePreview() {
+            document.getElementById('galleryImage').value = '';
+            document.getElementById('imagePreview').src = '';
+            document.getElementById('imagePreviewContainer').classList.add('hidden');
+        }
 
 
         function isValidUrl(string) {

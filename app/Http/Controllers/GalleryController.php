@@ -41,23 +41,43 @@ class GalleryController extends Controller
         // dd($request->all()); // debugging data
         $request->validate([
             'title' => 'required|string|min:3|max:255',
-            'url' => 'required|url|regex:/instagram\.com/i',
+            'url' => 'required|url|regex:/instagram\.com\/p\//',
+            'image' => 'required|image|mimes:jpeg,jpg,png,gif,webp|max:5120', // max 5MB
         ], [
             'title.required' => 'Title wajib diisi.',
             'title.min' => 'Title minimal 3 karakter.',
             'url.required' => 'Instagram URL wajib diisi.',
             'url.url' => 'Format URL tidak valid.',
             'url.regex' => 'URL harus berupa link Instagram.',
+            'image.required' => 'Preview image wajib diupload.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Format gambar yang diperbolehkan: jpeg, jpg, png, gif, webp.',
+            'image.max' => 'Ukuran gambar maksimal 5MB.',
         ]);
 
-        // Extract image from Instagram URL
-        // $imageUrl = $this->extractInstagramImage($request->url);
-        $imageUrl = $this->downloadInstagramImage($request->url);
+        // Handle image upload
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $filename = 'gallery/' . date('Y/m/') . Str::uuid() . '.' . $image->getClientOriginalExtension();
+            
+            // Ensure directory exists
+            $directory = dirname($filename);
+            if (!Storage::disk('public')->exists($directory)) {
+                Storage::disk('public')->makeDirectory($directory);
+            }
+            
+            // Store the image
+            $path = $image->storeAs('', $filename, 'public');
+            $imagePath = Storage::url($path);
+            
+            Log::info('Image uploaded successfully: ' . $imagePath);
+        }
 
         Gallery::create([
             'title' => $request->title,
             'url' => $request->url,
-            'image' => $imageUrl,
+            'image' => $imagePath,
             'isActive' => $request->has('isActive'),
         ]);
 
@@ -90,23 +110,24 @@ class GalleryController extends Controller
 
         $request->validate([
             'title' => 'required|string|min:3|max:255',
-            'url' => 'required|url|regex:/instagram\.com/i',
+            'url' => 'required|url|regex:/instagram\.com\/p\//',
+            'image' => 'nullable|image|mimes:jpeg,jpg,png,gif,webp|max:5120', // optional saat update
         ], [
             'title.required' => 'Title wajib diisi.',
             'title.min' => 'Title minimal 3 karakter.',
             'url.required' => 'Instagram URL wajib diisi.',
             'url.url' => 'Format URL tidak valid.',
             'url.regex' => 'URL harus berupa link Instagram.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Format gambar yang diperbolehkan: jpeg, jpg, png, gif, webp.',
+            'image.max' => 'Ukuran gambar maksimal 5MB.',
         ]);
 
-        $imageUrl = $gallery->image; // Default gunakan image yang sudah ada
+        $imagePath = $gallery->image; // Default gunakan image yang sudah ada
 
-        // Cek apakah URL berubah
-        if ($request->url !== $gallery->url) {
-            Log::info('URL changed, downloading new image', [
-                'old_url' => $gallery->url,
-                'new_url' => $request->url
-            ]);
+        // Cek apakah ada upload image baru
+        if ($request->hasFile('image')) {
+            Log::info('New image uploaded, replacing old image');
 
             // Hapus gambar lama jika ada di storage
             if ($gallery->image && str_starts_with($gallery->image, '/storage/')) {
@@ -115,15 +136,27 @@ class GalleryController extends Controller
                 Log::info('Deleted old image: ' . $oldFilename);
             }
 
-            // Download gambar baru dari URL yang baru
-            $imageUrl = $this->downloadInstagramImage($request->url);
-            Log::info('Downloaded new image: ' . $imageUrl);
+            // Upload gambar baru
+            $image = $request->file('image');
+            $filename = 'gallery/' . date('Y/m/') . Str::uuid() . '.' . $image->getClientOriginalExtension();
+            
+            // Ensure directory exists
+            $directory = dirname($filename);
+            if (!Storage::disk('public')->exists($directory)) {
+                Storage::disk('public')->makeDirectory($directory);
+            }
+            
+            // Store the image
+            $path = $image->storeAs('', $filename, 'public');
+            $imagePath = Storage::url($path);
+            
+            Log::info('New image uploaded: ' . $imagePath);
         }
 
         $gallery->update([
             'title' => $request->title,
             'url' => $request->url,
-            'image' => $imageUrl,
+            'image' => $imagePath,
             'isActive' => $request->has('isActive'),
         ]);
 
@@ -193,6 +226,7 @@ class GalleryController extends Controller
                 '/<meta\s+property=["\']og:image["\']\s+content=["\']([^"\']+)["\']/i',
                 '/<meta\s+content=["\']([^"\']+)["\']\s+property=["\']og:image["\']/i',
                 '/"display_url":"([^"]+)"/i', // Instagram specific pattern
+                '/"display_resources":\[{"src":"([^"]+)"/i', // Pattern baru
             ];
 
             $imageUrl = null;
