@@ -202,15 +202,6 @@
     <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2"></div>
 
-{{-- TAMBAHKAN STYLE UNTUK ERROR NOTIFICATION --}}
-    @if ($errors->any()) /
-        @foreach ($errors->all() as $error)
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-                <strong class="font-bold">Error!</strong>
-                <span class="block sm:inline">{{ $error }}</span>
-            </div>
-        @endforeach
-    @endif
     <!-- Modal for Create/Edit -->
     <div id="menuModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
         <div class="flex items-center justify-center min-h-screen p-4">
