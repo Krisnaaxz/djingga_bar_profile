@@ -60,17 +60,17 @@ class GalleryController extends Controller
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $filename = 'gallery/' . date('Y/m/') . Str::uuid() . '.' . $image->getClientOriginalExtension();
-            
+
             // Ensure directory exists
             $directory = dirname($filename);
             if (!Storage::disk('public')->exists($directory)) {
                 Storage::disk('public')->makeDirectory($directory);
             }
-            
+
             // Store the image
             $path = $image->storeAs('', $filename, 'public');
             $imagePath = Storage::url($path);
-            
+
             Log::info('Image uploaded successfully: ' . $imagePath);
         }
 
@@ -139,17 +139,17 @@ class GalleryController extends Controller
             // Upload gambar baru
             $image = $request->file('image');
             $filename = 'gallery/' . date('Y/m/') . Str::uuid() . '.' . $image->getClientOriginalExtension();
-            
+
             // Ensure directory exists
             $directory = dirname($filename);
             if (!Storage::disk('public')->exists($directory)) {
                 Storage::disk('public')->makeDirectory($directory);
             }
-            
+
             // Store the image
             $path = $image->storeAs('', $filename, 'public');
             $imagePath = Storage::url($path);
-            
+
             Log::info('New image uploaded: ' . $imagePath);
         }
 

@@ -181,7 +181,7 @@
                                         <input type="file" id="galleryImage" name="image" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
                                             class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                                         <p class="mt-1 text-xs text-gray-500">Upload foto preview (max 5MB). Format: JPEG, PNG, GIF, WebP</p>
-                                        
+
                                         <!-- Image Preview -->
                                         <div id="imagePreviewContainer" class="mt-3 hidden">
                                             <img id="imagePreview" src="" alt="Preview" class="max-w-full h-48 rounded-lg border border-gray-300 object-cover">
@@ -189,7 +189,7 @@
                                                 Remove image
                                             </button>
                                         </div>
-                                        
+
                                         <!-- Existing Image Display (for edit mode) -->
                                         <div id="existingImageContainer" class="mt-3 hidden">
                                             <p class="text-xs text-gray-600 mb-2">Current image:</p>
@@ -264,7 +264,7 @@
                 document.getElementById('galleryId').value = '';
                 document.getElementById('galleryForm').action = '{{ route("gallery.store") }}';
                 document.getElementById('galleryIsActive').checked = true;
-                
+
                 // Reset image preview
                 clearImagePreview();
                 document.getElementById('existingImageContainer').classList.add('hidden');
@@ -298,7 +298,7 @@
                     document.getElementById('galleryTitle').value = data.title || '';
                     document.getElementById('galleryUrl').value = data.url;
                     document.getElementById('galleryIsActive').checked = data.isActive ?? true;
-                    
+
                     // Show existing image if available
                     if (data.image) {
                         document.getElementById('existingImage').src = data.image;
@@ -306,7 +306,7 @@
                     } else {
                         document.getElementById('existingImageContainer').classList.add('hidden');
                     }
-                    
+
                     // Clear preview and make image optional for update
                     clearImagePreview();
                     document.getElementById('imageRequiredLabel').classList.add('hidden');
@@ -390,7 +390,7 @@
                     clearImagePreview();
                     return;
                 }
-                
+
                 // Validate file type
                 const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
                 if (!validTypes.includes(file.type)) {
@@ -399,7 +399,7 @@
                     clearImagePreview();
                     return;
                 }
-                
+
                 // Show preview
                 const reader = new FileReader();
                 reader.onload = function(e) {
