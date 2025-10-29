@@ -137,22 +137,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Function to update active nav state
-    function updateActiveNavState(activeSection) {
-        // Reset all nav links
-        document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
-            link.classList.remove('bg-gray-900', 'text-white');
-            link.classList.add('text-gray-300');
-        });
-
-        // Set active nav link
-        document.querySelectorAll(`[data-section="${activeSection}"]`).forEach(link => {
-            link.classList.add('bg-gray-900', 'text-white');
-            link.classList.remove('text-gray-300');
-        });
-    }
-
-    // Smooth scrolling untuk anchor links
+    // Smooth scrolling untuk anchor links - hanya di halaman yang sama
     const anchorLinks = document.querySelectorAll('a[href*="#"]');
     anchorLinks.forEach(link => {
         link.addEventListener('click', function(e) {
@@ -161,8 +146,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (href.includes('#')) {
                 const targetId = href.split('#')[1];
 
-                // Jika di halaman yang sama atau mengarah ke home
-                if (href.startsWith('#') || href.includes(window.location.origin) || href.startsWith('/')) {
+                // Hanya smooth scroll jika anchor di halaman yang sama
+                if (href.startsWith('#')) {
                     e.preventDefault();
                     const targetElement = document.getElementById(targetId);
 
@@ -184,32 +169,43 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Intersection Observer untuk auto-update active state saat scroll
-    const sections = document.querySelectorAll('section[id]');
-    const observerOptions = {
-        rootMargin: '-100px 0px -50% 0px', // Adjust trigger point
-        threshold: 0.1
-    };
+    // Intersection Observer HANYA untuk halaman home
+    if (isHomePage && sections.length > 0) {
+        const observerOptions = {
+            rootMargin: '-20% 0px -35% 0px', // Lebih fleksibel
+            threshold: [0, 0.25, 0.5, 0.75, 1] // Multiple thresholds
+        };
 
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                updateActiveNavState(entry.target.id);
+        const observer = new IntersectionObserver(function(entries) {
+            // Filter hanya yang benar-benar visible
+            const visibleEntries = entries.filter(entry => entry.isIntersecting);
+
+            if (visibleEntries.length > 0) {
+                // Ambil section dengan intersection ratio tertinggi
+                const mostVisible = visibleEntries.reduce((prev, current) => {
+                    return (current.intersectionRatio > prev.intersectionRatio) ? current : prev;
+                });
+
+                updateActiveNavState(mostVisible.target.id);
             }
+        }, observerOptions);
+
+        // Observe all sections
+        sections.forEach(section => {
+            observer.observe(section);
         });
-    }, observerOptions);
 
-    // Observe all sections
-    sections.forEach(section => {
-        observer.observe(section);
-    });
-
-    // Handle scroll untuk home section (jika di top page)
-    window.addEventListener('scroll', function() {
-        if (window.scrollY < 100) {
-            updateActiveNavState('home');
-        }
-    });
+        // Handle scroll untuk home section
+        let scrollTimeout;
+        window.addEventListener('scroll', function() {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(function() {
+                if (window.scrollY < 100) {
+                    updateActiveNavState('home');
+                }
+            }, 50); // Debounce 50ms
+        });
+    }
 });
 </script>
 {{-- NAVBAR END --}}
