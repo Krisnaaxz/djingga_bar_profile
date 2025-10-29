@@ -1,5 +1,6 @@
 {{-- resources/views/admin/gallery.blade.php --}}
 <x-app-layout>
+    <x-slot name="title">Gallery</x-slot>
     <x-slot name="header">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <div class="flex justify-between items-center">
