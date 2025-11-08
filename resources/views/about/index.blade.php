@@ -11,14 +11,14 @@
 <body>
     @include('layouts/navbar')
 
-{{-- SECTION ABOUT --}}
+    {{-- SECTION ABOUT --}}
     <section class="bg-white pt-8 my-28">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/2 mb-6 md:mb-0">
-                    <img src="../../images/icon_blck.png" alt="About Us" class="rounded-lg max-w-md mx-auto max-h-full">
+        <div class="container mx-auto px-8 xl:px-24 -mt-8 md:px-12">
+            <div class="flex flex-col md:flex-row items-center gap-16   ">
+                <div class="mb-6 md:mb-0">
+                    <img src="../../images/icon_blck.png" alt="About Us" class="rounded-lg max-w-sm mx-auto max-h-60 sm:max-h-160 xl:max-h-full">
                 </div>
-                <div class="md:w-1/2 md:pl-10">
+                <div class="">
                     <div class="">
                         <h2 class="text-3xl font-bold mb-4 text-gray-800">About Djingga Bar & Code</h2>
                         <p class="text-gray-600 mb-4">Djingga Bar & Code is a unique blend of a cozy bar and a tech hub. We offer a wide range of beverages and a comfortable space for coding enthusiasts to work and collaborate.</p>
