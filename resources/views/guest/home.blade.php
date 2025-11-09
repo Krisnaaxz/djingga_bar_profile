@@ -20,9 +20,9 @@
                     <img src="../../images/about2.jpg" alt="About Us" class="rounded-lg">
                 </div>
                 <div class="md:w-1/2 md:pl-10">
-                    <h2 class="text-3xl font-bold mb-4 text-gray-800">About Djingga Bar & Code</h2>
-                    <p class="text-gray-600 mb-4">Djingga Bar & Code is a unique blend of a cozy bar and a tech hub. We offer a wide range of beverages and a comfortable space for coding enthusiasts to work and collaborate.</p>
-                    <p class="text-gray-600">Our mission is to create a community where technology meets relaxation. Whether you're here for a drink or to code, we have something for everyone.</p>
+                    <h2 class="text-3xl font-bold mb-4 text-gray-800">Tentang Djingga Bar & Code</h2>
+                    <p class="text-gray-600 mb-4">Djingga Bar & Code adalah perpaduan unik antara cafe yang nyaman dan tech hub. Kami menawarkan berbagai pilihan minuman dan makanan halal, serta ruang yang nyaman untuk para developer dan entrepreneur bekerja dan berkolaborasi.</p>
+                    <p class="text-gray-600">Misi kami adalah menciptakan komunitas di mana teknologi bertemu dengan kenyamanan. Baik Anda datang untuk menikmati kopi maupun coding, kami memiliki sesuatu untuk semua orang.</p>
                 </div>
             </div>
         </div>
@@ -33,8 +33,8 @@
     <section class="bg-white py-16">
         <div class="container mx-auto px-4 max-w-6xl">
             <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-800 sm:text-4xl">Our Signature Menu</h2>
-                <p class="mt-4 text-lg text-gray-600">Delicious food and beverages crafted with love</p>
+                <h2 class="text-3xl font-bold text-gray-800 sm:text-4xl">Menu Signature Kami</h2>
+                <p class="mt-4 text-lg text-gray-600">Makanan dan minuman lezat yang dibuat dengan cinta</p>
             </div>
 
             @php
@@ -75,8 +75,8 @@
                             <svg class="mx-auto h-16 w-16 text-gray-400 mb-4" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M11,9H9V2H7V9H5V2H3V9C3,10.1 3.9,11 5,11H9C10.1,11 11,10.1 11,9V2H9V9M12,15.5A0.5,0.5 0 0,1 11.5,15A0.5,0.5 0 0,1 12,14.5A0.5,0.5 0 0,1 12.5,15A0.5,0.5 0 0,1 12,15.5M13,1V4L21,12L13,20V23H12L4,15V14L12,6V1H13Z"/>
                             </svg>
-                            <h3 class="text-xl font-semibold text-gray-900 mb-2">No Signature Menu Yet</h3>
-                            <p class="text-gray-600">Our chef is preparing something special!</p>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Belum Ada Menu Signature</h3>
+                            <p class="text-gray-600">Chef kami sedang menyiapkan sesuatu yang istimewa!</p>
                         </div>
                     </div>
                 </div>
@@ -89,8 +89,8 @@
     <section class="bg-white py-16 my-32 overflow-hidden">
         <div class="container mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-800 sm:text-4xl">What Our Customers Say</h2>
-                <p class="mt-4 text-lg text-gray-600">Real reviews from our valued customers</p>
+                <h2 class="text-3xl font-bold text-gray-800 sm:text-4xl">Apa Kata Pelanggan Kami</h2>
+                <p class="mt-4 text-lg text-gray-600">Ulasan nyata dari pelanggan setia kami</p>
             </div>
 
             @php
@@ -157,10 +157,10 @@
                         <svg class="mx-auto h-16 w-16 text-gray-400 mb-4" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 9c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm-4 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm8 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/>
                         </svg>
-                        <h3 class="text-xl font-semibold text-gray-900 mb-2">No Reviews Yet</h3>
-                        <p class="text-gray-600 mb-4">Be the first to share your experience!</p>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Belum Ada Ulasan</h3>
+                        <p class="text-gray-600 mb-4">Jadilah yang pertama membagikan pengalaman Anda!</p>
                         <a href="#contact" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200">
-                            Leave a Review
+                            Tulis Ulasan
                         </a>
                     </div>
                 </div>
@@ -173,8 +173,8 @@
     <section id="gallery" class="py-16 bg-gradient-to-b from-white to-gray-50">
         <div class="container mx-auto px-4 max-w-7xl">
             <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Our Gallery</h2>
-                <p class="mt-4 text-lg text-gray-600">Check out our latest moments from Instagram</p>
+                <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Galeri Kami</h2>
+                <p class="mt-4 text-lg text-gray-600">Lihat momen terbaru kami dari Instagram</p>
             </div>
 
             @php
@@ -240,8 +240,8 @@
                             <svg class="mx-auto h-16 w-16 text-gray-400 mb-4" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.40c.795 0 1.439-.645 1.439-1.40s-.644-1.40-1.439-1.40z"/>
                             </svg>
-                            <h3 class="text-xl font-semibold text-gray-900 mb-2">No Gallery Items Yet</h3>
-                            <p class="text-gray-600">Check back soon for our latest photos!</p>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Belum Ada Item Galeri</h3>
+                            <p class="text-gray-600">Segera hadir foto-foto terbaru kami!</p>
                         </div>
                     </div>
                 </div>

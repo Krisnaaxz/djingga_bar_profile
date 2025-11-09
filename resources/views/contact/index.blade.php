@@ -18,9 +18,9 @@
                     <div class="container mx-auto px-4 max-w-7xl">
                         <!-- Section Header -->
                         <div class="text-center mb-12">
-                            <h2 class="text-4xl font-bold text-gray-800 mb-4">Get In Touch</h2>
+                            <h2 class="text-4xl font-bold text-gray-800 mb-4">Hubungi Kami</h2>
                             <p class="text-gray-600 text-lg max-w-2xl mx-auto">
-                                Visit us at Djingga Bar & Code, where technology meets relaxation. We're here to serve you!
+                                Kunjungi kami di Djingga Bar & Code, di mana teknologi bertemu kenyamanan. Kami siap melayani Anda!
                             </p>
                         </div>
 
@@ -34,7 +34,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                         </svg>
                                     </div>
-                                    <h3 class="text-2xl font-bold text-gray-800">Contact Information</h3>
+                                    <h3 class="text-2xl font-bold text-gray-800">Informasi Kontak</h3>
                                 </div>
 
                                 <!-- Contact Details -->
@@ -48,7 +48,7 @@
                                             </svg>
                                         </div>
                                         <div>
-                                            <h4 class="font-bold text-gray-800 mb-2 text-lg">Address</h4>
+                                            <h4 class="font-bold text-gray-800 mb-2 text-lg">Alamat</h4>
                                             <p class="text-gray-600 leading-relaxed">
                                                 Jl. Suli No.108 C, Dangin Puri Kangin, Kec. Denpasar Utara, Kota Denpasar, Bali
                                             </p>
@@ -63,7 +63,7 @@
                                             </svg>
                                         </div>
                                         <div>
-                                            <h4 class="font-bold text-gray-800 mb-2 text-lg">Phone</h4>
+                                            <h4 class="font-bold text-gray-800 mb-2 text-lg">Telepon</h4>
                                             <div class="space-y-1.5">
                                                 <p class="text-gray-600">
                                                     <a href="https://wa.me/6281337449384" class="hover:text-green-600 transition-colors font-medium">
@@ -122,12 +122,6 @@
                                                     0819-3434-5685
                                                 </a>
                                             </p>
-                                            <p class="text-sm text-gray-500 mt-1">
-                                                <span class="inline-flex items-center">
-                                                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
-                                                    Quick response guaranteed
-                                                </span>
-                                            </p>
                                         </div>
                                     </div>
                                 </div>
@@ -142,7 +136,7 @@
                                         </svg>
                                     </div>
                                     <div>
-                                        <h3 class="text-2xl font-bold text-gray-800">Find Us on Google Maps</h3>
+                                        <h3 class="text-2xl font-bold text-gray-800">Temukan Kami di Google Maps</h3>
                                     </div>
                                 </div>
 
@@ -167,8 +161,8 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                         </svg>
                                         <div>
-                                            <p class="text-sm text-gray-700 font-medium">Easy to find with GPS navigation</p>
-                                            <p class="text-xs text-gray-500 mt-1">Click the map to open in Google Maps app for directions</p>
+                                            <p class="text-sm text-gray-700 font-medium">Mudah ditemukan dengan navigasi GPS</p>
+                                            <p class="text-xs text-gray-500 mt-1">Klik peta untuk membuka aplikasi Google Maps dan mendapatkan petunjuk arah</p>
                                         </div>
                                     </div>
                                 </div>
@@ -180,36 +174,36 @@
                 <section class="py-16 bg-gray-50">
                     <div class="container mx-auto px-4">
                         <div class="text-center mb-12">
-                            <h2 class="text-3xl font-bold text-gray-800 mb-4">Frequently Asked Questions</h2>
-                            <p class="text-gray-600 text-lg">Quick answers to common questions</p>
+                            <h2 class="text-3xl font-bold text-gray-800 mb-4">Pertanyaan yang Sering Diajukan</h2>
+                            <p class="text-gray-600 text-lg">Jawaban cepat untuk pertanyaan umum</p>
                         </div>
 
                         <div class="max-w-3xl mx-auto space-y-4">
                             <div class="bg-white rounded-lg shadow-md">
                                 <div class="p-6">
-                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Do I need a reservation?</h3>
-                                    <p class="text-gray-600">While walk-ins are welcome, we recommend making a reservation, especially during peak hours and weekends.</p>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Apakah saya perlu reservasi?</h3>
+                                    <p class="text-gray-600">Meskipun walk-in diperbolehkan, kami merekomendasikan untuk membuat reservasi, terutama saat jam sibuk dan akhir pekan.</p>
                                 </div>
                             </div>
 
                             <div class="bg-white rounded-lg shadow-md">
                                 <div class="p-6">
-                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Do you have WiFi?</h3>
-                                    <p class="text-gray-600">Yes! We provide high-speed WiFi perfect for working, coding, or browsing. Password available upon request.</p>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Apakah tersedia WiFi?</h3>
+                                    <p class="text-gray-600">Ya! Kami menyediakan WiFi berkecepatan tinggi yang sempurna untuk bekerja, coding, atau browsing. Password tersedia atas permintaan.</p>
                                 </div>
                             </div>
 
                             <div class="bg-white rounded-lg shadow-md">
                                 <div class="p-6">
-                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Is parking available?</h3>
-                                    <p class="text-gray-600">Yes, we have dedicated parking spaces for our customers. Street parking is also available nearby.</p>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Apakah tersedia parkir?</h3>
+                                    <p class="text-gray-600">Ya, kami memiliki area parkir khusus untuk pelanggan kami. Parkir di pinggir jalan juga tersedia di sekitar lokasi.</p>
                                 </div>
                             </div>
 
                             <div class="bg-white rounded-lg shadow-md">
                                 <div class="p-6">
-                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Can I host events here?</h3>
-                                    <p class="text-gray-600">Absolutely! We host tech meetups, coding sessions, and private events. Contact us to discuss your requirements.</p>
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Bisakah saya mengadakan acara di sini?</h3>
+                                    <p class="text-gray-600">Tentu saja! Kami menyediakan tempat untuk tech meetups, coding sessions, dan acara privat. Hubungi kami untuk mendiskusikan kebutuhan Anda.</p>
                                 </div>
                             </div>
                         </div>

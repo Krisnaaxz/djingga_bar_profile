@@ -21,8 +21,8 @@
                 <div class="">
                     <div class="">
                         <h2 class="text-3xl font-bold mb-4 text-gray-800">About Djingga Bar & Code</h2>
-                        <p class="text-gray-600 mb-4">Djingga Bar & Code is a unique blend of a cozy bar and a tech hub. We offer a wide range of beverages and a comfortable space for coding enthusiasts to work and collaborate.</p>
-                        <p class="text-gray-600">Our mission is to create a community where technology meets relaxation. Whether you're here for a drink or to code, we have something for everyone.</p>
+                        <p class="text-gray-600 mb-4">Djingga Bar & Code adalah perpaduan unik antara cafe yang nyaman dan tech hub. Kami menawarkan berbagai pilihan minuman dan makanan halal, serta ruang yang nyaman untuk para developer dan entrepreneur bekerja dan berkolaborasi.</p>
+                        <p class="text-gray-600">Misi kami adalah menciptakan komunitas di mana teknologi bertemu dengan kenyamanan. Baik Anda datang untuk menikmati kopi maupun coding, kami memiliki sesuatu untuk semua orang.</p>
                     </div>
                     <div class="">
                         <img src="../../images/about_fade_up.jpg" alt="About Us" class="rounded-lg">
@@ -59,10 +59,10 @@
                     <div class="lg:w-1/2">
                         <div class="prose prose-lg max-w-none">
                             <p class="text-gray-600 text-lg leading-relaxed mb-6">
-                                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nulla beatae harum quos temporibus modi eos quidem officia sed maxime rerum quasi necessitatibus, illo eaque! Voluptas maxime aliquid reprehenderit laborum dolore?
+                                Djingga Bar & Code lahir dari visi untuk menciptakan ruang yang memadukan kenyamanan cafe dengan produktivitas workspace. Kami percaya bahwa coding dan kreativitas bisa berkembang lebih baik dalam suasana yang santai namun tetap profesional.
                             </p>
                             <p class="text-gray-600 text-lg leading-relaxed">
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Saepe, assumenda animi veritatis error esse cupiditate a aperiam in ab architecto accusamus dicta itaque, qui est accusantium illum odio dolor recusandae.
+                                Dari secangkir kopi hingga segelas minuman segar, setiap menu kami dirancang untuk menemani perjalanan coding Anda. Kami bukan hanya tempat nongkrong, tapi komunitas yang mendukung pertumbuhan developer, freelancer, dan entrepreneur digital.
                             </p>
                         </div>
                     </div>
@@ -94,10 +94,10 @@
                     <div class="lg:w-1/2">
                         <div class="prose prose-lg max-w-none">
                             <p class="text-gray-600 text-lg leading-relaxed mb-6">
-                                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nulla beatae harum quos temporibus modi eos quidem officia sed maxime rerum quasi necessitatibus, illo eaque! Voluptas maxime aliquid reprehenderit laborum dolore?
+                                Semua produk kami telah tersertifikasi halal, memberikan ketenangan pikiran untuk Anda yang memperhatikan aspek halal dalam konsumsi. Kami berkomitmen untuk menyajikan menu berkualitas dengan standar halal yang terjamin.
                             </p>
                             <p class="text-gray-600 text-lg leading-relaxed">
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Saepe, assumenda animi veritatis error esse cupiditate a aperiam in ab architecto accusamus dicta itaque, qui est accusantium illum odio dolor recusandae.
+                                Dari bahan baku pilihan hingga proses penyajian, setiap detail kami perhatikan untuk memastikan kualitas dan kehalalannya. Nikmati pengalaman kuliner yang tidak hanya lezat, tapi juga sesuai dengan prinsip Anda.
                             </p>
                         </div>
                     </div>
@@ -110,9 +110,9 @@
             <div class="container mx-auto px-4 max-w-7xl">
                 <!-- Section Header -->
                 <div class="text-center mb-16">
-                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">What Makes Us Special ?</h2>
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Apa yang Membuat Kami Special ?</h2>
                     <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                        More than just a cafe - we're designed for the digital age.
+                        Lebih dari sekadar cafe - kami dirancang untuk era digital dengan sentuhan kehangatan komunitas.
                     </p>
                 </div>
 
@@ -127,7 +127,7 @@
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 mb-3">Tech-Friendly Space</h3>
                         <p class="text-gray-600 leading-relaxed">
-                            High-speed WiFi, power outlets at every table, and comfortable seating designed for productive work sessions.
+                            WiFi berkecepatan tinggi, colokan listrik di setiap meja, dan tempat duduk nyaman yang dirancang khusus untuk sesi kerja produktif Anda. Coding marathon? Kami siap!
                         </p>
                     </div>
 
@@ -138,9 +138,9 @@
                                 <path d="M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5C22,3.89 21.1,3 20,3Z"/>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900 mb-3">Quality Coffee</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Quality Coffee & Food</h3>
                         <p class="text-gray-600 leading-relaxed">
-                            Premium coffee beans, expertly crafted beverages, and fresh food to keep you energized throughout the day.
+                            Biji kopi premium, minuman yang dibuat dengan keahlian barista profesional, dan makanan segar untuk menjaga energi Anda sepanjang hari. Semua halal dan berkualitas.
                         </p>
                     </div>
 
@@ -153,7 +153,7 @@
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 mb-3">Community Hub</h3>
                         <p class="text-gray-600 leading-relaxed">
-                            Regular meetups, networking events, and a welcoming community of tech professionals and entrepreneurs.
+                            Meetup rutin, networking events, dan komunitas yang ramah dari para profesional teknologi dan entrepreneur. Temukan kolaborator, partner, atau teman diskusi proyek Anda di sini.
                         </p>
                     </div>
                 </div>
