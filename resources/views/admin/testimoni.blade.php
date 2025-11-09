@@ -188,14 +188,18 @@
 
                                 <div class="space-y-4">
                                     <div>
-                                        <label for="testimonialName" class="block text-sm font-medium text-gray-700 mb-2">Customer Name</label>
+                                        <label for="testimonialName" class="block text-sm font-medium text-gray-700 mb-2">
+                                            Customer Name <span class="text-red-600">*</span>
+                                        </label>
                                         <input type="text" id="testimonialName" name="name" required
                                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                                     </div>
 
                                     <div>
                                         <div class="flex items-center justify-between mb-2">
-                                            <label for="testimonialMessage" class="block text-sm font-medium text-gray-700">Testimonial Message</label>
+                                            <label for="testimonialMessage" class="block text-sm font-medium text-gray-700">
+                                                Testimonial Message <span class="text-red-600">*</span>
+                                            </label>
                                             <span class="text-xs text-red-600 font-medium">Max 100 characters</span>
                                         </div>
                                         <textarea id="testimonialMessage" name="message" rows="4" required maxlength="100"

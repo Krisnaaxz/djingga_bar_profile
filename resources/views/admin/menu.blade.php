@@ -213,13 +213,17 @@
                     @csrf
                     <div class="px-6 py-4 space-y-4">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Menu Name</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Menu Name <span class="text-red-600">*</span>
+                            </label>
                             <input type="text" id="menuName" name="name" required
                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                         </div>
                         <input type="hidden" id="menuId" name="id">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Category <span class="text-red-600">*</span>
+                            </label>
                             <select id="menuCategory" name="category" required
                                     class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <option value="">Select Category</option>
@@ -232,19 +236,32 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Price</label>
-                            <input type="number" id="menuPrice" name="price" required min="0"
-                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Price <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500 font-medium">
+                                    Rp
+                                </span>
+                                <input type="number" id="menuPrice" name="price" required min="0"
+                                       class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                       placeholder="0">
+                            </div>
+                            <p class="mt-1 text-xs text-gray-500">Enter price in Rupiah (e.g., 25000 for Rp 25.000)</p>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
-                            <textarea id="menuDescription" name="description" rows="3"
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Description
+                                <span class="text-red-600">*</span>
+                            </label>
+                            <textarea id="menuDescription" name="description" rows="3" required
                                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Image</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Image
+                                <span id="imageRequiredLabel" class="text-red-600">*</span>
+                            </label>
                             <input type="file" id="menuImage" name="image" accept="image/*"
                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <div id="currentImage" class="mt-2 hidden">
@@ -303,6 +320,14 @@
                 document.getElementById('menuForm').reset();
                 document.getElementById('menuId').value = null;
                 document.getElementById('currentImage').classList.add('hidden');
+
+                // Gambar wajib saat create
+                document.getElementById('menuImage').required = true;
+                document.getElementById('imageRequiredLabel').classList.remove('hidden');
+            } else if (mode === 'edit') {
+                // Gambar tidak wajib saat edit (sudah ada gambar lama)
+                document.getElementById('menuImage').required = false;
+                document.getElementById('imageRequiredLabel').classList.add('hidden');
             }
         }
 
@@ -320,7 +345,8 @@
                     document.getElementById('menuId').value = data.id;
                     document.getElementById('menuName').value = data.name;
                     document.getElementById('menuCategory').value = data.category;
-                    document.getElementById('menuPrice').value = data.price;
+                    // Format price tanpa pemisah ribuan untuk input type number
+                    document.getElementById('menuPrice').value = Math.round(data.price);
                     document.getElementById('menuDescription').value = data.description;
 
                     if (data.image) {

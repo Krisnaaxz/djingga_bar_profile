@@ -212,14 +212,18 @@
 
                                 <div class="space-y-4">
                                     <div>
-                                        <label for="galleryTitle" class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                                        <label for="galleryTitle" class="block text-sm font-medium text-gray-700 mb-2">
+                                            Title <span class="text-red-600">*</span>
+                                        </label>
                                         <input type="text" id="galleryTitle" name="title" required
                                             class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                             placeholder="Enter gallery item title">
                                     </div>
 
                                     <div>
-                                        <label for="galleryUrl" class="block text-sm font-medium text-gray-700 mb-2">Instagram Post URL</label>
+                                        <label for="galleryUrl" class="block text-sm font-medium text-gray-700 mb-2">
+                                            Instagram Post URL <span class="text-red-600">*</span>
+                                        </label>
                                         <input type="url" id="galleryUrl" name="url" required
                                             class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                             placeholder="https://www.instagram.com/p/...">
