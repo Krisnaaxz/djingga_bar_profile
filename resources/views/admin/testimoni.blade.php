@@ -194,10 +194,16 @@
                                     </div>
 
                                     <div>
-                                        <label for="testimonialMessage" class="block text-sm font-medium text-gray-700 mb-2">Testimonial Message</label>
-                                        <textarea id="testimonialMessage" name="message" rows="4" required
+                                        <div class="flex items-center justify-between mb-2">
+                                            <label for="testimonialMessage" class="block text-sm font-medium text-gray-700">Testimonial Message</label>
+                                            <span class="text-xs text-red-600 font-medium">Max 100 characters</span>
+                                        </div>
+                                        <textarea id="testimonialMessage" name="message" rows="4" required maxlength="100"
                                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                                   placeholder="Share your experience..."></textarea>
+                                        <p class="mt-1 text-xs text-gray-500">
+                                            <span id="charCount">0</span>/100 characters
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -236,6 +242,7 @@
                 document.getElementById('testimonialForm').reset();
                 document.getElementById('testimonialId').value = '';
                 document.getElementById('testimonialForm').action = '{{ route("testimoni.store") }}';
+                document.getElementById('charCount').textContent = '0';
 
                 // Remove method spoofing if exists
                 const methodInput = document.querySelector('input[name="_method"]');
@@ -268,12 +275,15 @@
                     }
                     methodInput.value = 'PUT';
 
+                    // Update character count
+                    document.getElementById('charCount').textContent = data.message.length;
+
                     openModal('edit', id);
                 })
-                // .catch(error => {
-                //     console.error('Error:', error);
-                //     showNotification('Load Failed!', 'Failed to load testimonial data', 'error');
-                // });
+                .catch(error => {
+                    console.error('Error:', error);
+                    showToast('Failed to load testimonial data', 'error');
+                });
         }
 
         function deleteTestimonial(id) {
@@ -316,6 +326,26 @@
                         notification.remove();
                     }, 300);
                 }, 5000);
+            });
+
+            // Character counter for testimonial message
+            const messageTextarea = document.getElementById('testimonialMessage');
+            const charCountSpan = document.getElementById('charCount');
+
+            messageTextarea.addEventListener('input', function() {
+                charCountSpan.textContent = this.value.length;
+
+                // Change color when approaching limit
+                if (this.value.length >= 90) {
+                    charCountSpan.classList.add('text-red-600', 'font-bold');
+                    charCountSpan.classList.remove('text-gray-500');
+                } else if (this.value.length >= 75) {
+                    charCountSpan.classList.add('text-yellow-600', 'font-semibold');
+                    charCountSpan.classList.remove('text-gray-500', 'text-red-600', 'font-bold');
+                } else {
+                    charCountSpan.classList.remove('text-yellow-600', 'text-red-600', 'font-bold', 'font-semibold');
+                    charCountSpan.classList.add('text-gray-500');
+                }
             });
         });
 

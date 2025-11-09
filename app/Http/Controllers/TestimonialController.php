@@ -37,7 +37,7 @@ class TestimonialController extends Controller
         // dd($request->all()); // debugging data
         $request->validate([
             'name' => 'required|string|min:2|max:255',
-            'message' => 'required|string',
+            'message' => 'required|string|max:100',
         ],
         [
             'name.required' => 'Nama wajib diisi.',
@@ -78,7 +78,7 @@ class TestimonialController extends Controller
 
         $request->validate([
             'name' => 'required|string|min:2|max:255',
-            'message' => 'required|string',
+            'message' => 'required|string|max:100',
         ], [
             'name.required' => 'Nama wajib diisi.',
             'name.min' => 'Nama minimal 2 karakter.',
